@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "budgeted-regression-selector"
+version = "0.1.0a1"
+description = "FR: Choisir les tests sous budget avec couverture et obligations vérifiées | EN: Choose tests under budget with verified coverage and obligations | ES: Elegir pruebas bajo presupuesto con cobertura y obligaciones verificadas"
+requires-python = ">=3.11"
+license = "MIT"
+
+[project.scripts]
+budgeted-regression-selector = "budgeted_regression_selector.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["budgeted_regression_selector*"]

@@ -1,0 +1,59 @@
+{
+  "budget_ms": 10,
+  "features": [
+    {
+      "id": "parser",
+      "weight": 5
+    },
+    {
+      "id": "transport",
+      "weight": 3
+    },
+    {
+      "id": "cache",
+      "weight": 2
+    }
+  ],
+  "changed": [
+    "parser",
+    "transport",
+    "cache"
+  ],
+  "tests": [
+    {
+      "id": "smoke",
+      "runtime_ms": 2,
+      "covers": [
+        "parser"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "transport",
+      "runtime_ms": 5,
+      "covers": [
+        "transport"
+      ],
+      "setups": [
+        "database"
+      ]
+    },
+    {
+      "id": "integration",
+      "runtime_ms": 8,
+      "covers": [
+        "parser",
+        "cache"
+      ],
+      "setups": [
+        "database"
+      ],
+      "requires": [
+        "smoke"
+      ]
+    }
+  ],
+  "setup_costs_ms": {
+    "database": 2
+  }
+}

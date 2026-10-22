@@ -1,0 +1,1 @@
+DESCRIPTION = {'fr': 'Choisir les tests sous budget avec couverture et obligations vérifiées', 'en': 'Choose tests under budget with verified coverage and obligations', 'es': 'Elegir pruebas bajo presupuesto con cobertura y obligaciones verificadas'}
