@@ -22,6 +22,7 @@ def run(data):
     mandatory=0
     for i,t in enumerate(tests):
         if t.get('mandatory'):mandatory |=closures[i]
+    state_limit = integer(data.get('state_limit', 2_500_000), 1, 2_500_000)
     measured={}
     def measure(mask):
         if mask in measured:return measured[mask]
@@ -33,9 +34,12 @@ def run(data):
     if initial[1]>budget:return {'feasible':False,'reason':'mandatory_tests_exceed_budget','mandatory_runtime_ms':initial[1],'selected_tests':[]}
     suffix=[0]*(len(tests)+1)
     for i in range(len(tests)-1,-1,-1):suffix[i]=suffix[i+1]|closures[i]
-    best=[initial];visited=0
+    best=[initial];visited=0; exhausted=False
     def search(i,mask,forbidden):
-        nonlocal visited
+        nonlocal visited, exhausted
+        if visited >= state_limit:
+            exhausted = True
+            return
         visited+=1;candidate=measure(mask)
         if candidate[1]>budget:return
         if (-candidate[0],candidate[1],candidate[2])<(-best[0][0],best[0][1],best[0][2]):best[0]=candidate
@@ -44,4 +48,4 @@ def run(data):
         if not closures[i]&forbidden:search(i+1,mask|closures[i],forbidden)
         search(i+1,mask,forbidden|1<<i)
     search(0,mandatory,0);score,cost,ids,covered,used=best[0]
-    return {'feasible':True,'selected_tests':list(ids),'runtime_ms':cost,'selected_setups':list(used),'setup_runtime_ms':sum(setups[k] for k in used),'covered_weight':score,'uncovered_changed_features':[k for k,i in relevant.items() if not covered>>i&1],'searched_states':visited,'scope':'exact bounded subset optimization with prerequisite closure and shared setup costs; declared serial runtimes/coverage, no test execution or defect-detection claim'}
+    return {'feasible':True,'selected_tests':list(ids),'runtime_ms':cost,'selected_setups':list(used),'setup_runtime_ms':sum(setups[k] for k in used),'covered_weight':score,'uncovered_changed_features':[k for k,i in relevant.items() if not covered>>i&1],'searched_states':visited,'optimality_verified':not exhausted,'scope':'bounded subset optimization with prerequisite closure and shared setup costs; inspect optimality_verified if a state limit was reached'}

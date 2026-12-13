@@ -81,3 +81,12 @@ FR : contrairement à MeasurePlan, la sélection ferme transitivement les prére
 EN: unlike MeasurePlan, selection closes test prerequisites transitively (`requires`) and charges shared initialization only once (`setups`, `setup_costs_ms`). An over-budget mandatory prerequisite blocks selection; cycles are rejected. Durations represent declared serial execution without a parallelism estimate.
 
 ES: a diferencia de MeasurePlan, la selección cierra transitivamente requisitos de pruebas (`requires`) y cobra inicialización compartida una vez (`setups`, `setup_costs_ms`). Requisito obligatorio demasiado costoso bloquea selección; rechaza ciclos. Duraciones representan ejecución serial declarada sin estimar paralelismo.
+
+
+## Mise à jour / Update / Actualización
+
+Le budget facultatif state_limit borne l’exploration et indique si l’optimalité a été vérifiée.
+
+Allow a state limit and report whether optimality was verified.
+
+Permitir un límite de estados e indicar si se verificó la optimalidad.
